@@ -1,0 +1,78 @@
+### Variables (adresses de tes serveurs)
+@walletHost = http://localhost:8080
+@paymentHost = http://localhost:8081
+
+
+### ✅ TEST 1 - Créer un portefeuille
+POST {{walletHost}}/api/wallets
+Content-Type: application/json
+
+{
+  "phoneNumber": "+221779998877",
+  "email": "testclient@gmail.com",
+  "initialBalance": 25000,
+  "code": "WLT-TEST001",
+  "currency": "XOF"
+}
+
+
+### ✅ TEST 2 - Lister tous les portefeuilles
+GET {{walletHost}}/api/wallets?page=0&size=10
+Content-Type: application/json
+
+
+### ✅ TEST 3 - Consulter un portefeuille par téléphone
+GET {{walletHost}}/api/wallets/+221779998877
+Content-Type: application/json
+
+
+### ✅ TEST 4 - Consulter le solde
+GET {{walletHost}}/api/wallets/+221779998877/balance
+Content-Type: application/json
+
+
+### ✅ TEST 5 - Faire un dépôt
+POST {{walletHost}}/api/wallets/1/deposit
+Content-Type: application/json
+
+{
+  "amount": 50000.00,
+  "paymentMethod": "CREDIT_CARD"
+}
+
+
+### ✅ TEST 6 - Faire un retrait
+POST {{walletHost}}/api/wallets/withdraw
+Content-Type: application/json
+
+{
+  "phoneNumber": "+221779998877",
+  "amount": 10000.00
+}
+
+
+### ✅ TEST 7 - Faire un transfert
+POST {{walletHost}}/api/wallets/transfer
+Content-Type: application/json
+
+{
+  "senderPhone": "+221779998877",
+  "receiverPhone": "+221770000002",
+  "amount": 2000.00
+}
+
+
+### ✅ TEST 8 - Payer une facture
+POST {{walletHost}}/api/wallets/pay
+Content-Type: application/json
+
+{
+  "phoneNumber": "+221779998877",
+  "serviceName": "ISM",
+  "amount": 5000.00
+}
+
+
+### ✅ TEST 9 - Voir l'historique des transactions
+GET {{walletHost}}/api/wallets/+221779998877/transactions
+Content-Type: application/json
